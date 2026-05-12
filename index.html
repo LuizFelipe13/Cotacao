@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CambioLive | Cotações em Tempo Real</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet"
+  />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Animated background orbs -->
+  <div class="bg-orbs" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-content">
+      <div class="logo">
+        <span class="logo-icon">💱</span>
+        <div class="logo-text">
+          <span class="logo-title">CambioLive</span>
+          <span class="logo-subtitle">Cotações em Tempo Real</span>
+        </div>
+      </div>
+      <div class="header-controls">
+        <div class="live-badge">
+          <span class="live-dot"></span>
+          <span>AO VIVO</span>
+        </div>
+        <div class="refresh-info">
+          Atualizando em <span id="countdown">60</span>s
+        </div>
+        <button class="theme-toggle" id="themeToggle" title="Alternar tema">
+          <span class="theme-icon">🌙</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- Base Currency Selector -->
+    <section class="base-selector-section">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Moeda Base</h2>
+          <p class="section-subtitle">Selecione a moeda de referência para as cotações</p>
+        </div>
+      </div>
+      <div class="base-currency-tabs" id="baseTabs"></div>
+    </section>
+
+    <!-- Rates Section -->
+    <section class="rates-section">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Cotações</h2>
+          <p class="section-subtitle" id="lastUpdated">Carregando…</p>
+        </div>
+        <button class="refresh-btn" id="refreshBtn" title="Atualizar agora">
+          <span class="refresh-icon">↻</span> Atualizar
+        </button>
+      </div>
+      <div class="rates-grid" id="ratesGrid">
+        <div class="loading-state" id="loadingState">
+          <div class="spinner"></div>
+          <p>Carregando cotações…</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Converter Section -->
+    <section class="converter-section">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Conversor de Moedas</h2>
+          <p class="section-subtitle">Converta entre qualquer par de moedas instantaneamente</p>
+        </div>
+      </div>
+      <div class="converter-card">
+        <div class="converter-row">
+          <div class="converter-input-group converter-amount">
+            <label class="converter-label" for="amountInput">Valor</label>
+            <input
+              type="number"
+              class="converter-input"
+              id="amountInput"
+              value="1"
+              min="0"
+              step="any"
+              aria-label="Valor a converter"
+            />
+          </div>
+          <div class="converter-input-group">
+            <label class="converter-label" for="fromCurrency">De</label>
+            <select class="converter-select" id="fromCurrency" aria-label="Moeda de origem"></select>
+          </div>
+          <button class="swap-btn" id="swapBtn" title="Inverter moedas" aria-label="Inverter moedas">
+            <span>⇄</span>
+          </button>
+          <div class="converter-input-group">
+            <label class="converter-label" for="toCurrency">Para</label>
+            <select class="converter-select" id="toCurrency" aria-label="Moeda de destino"></select>
+          </div>
+        </div>
+        <div class="converter-result" id="converterResult">
+          <div class="result-main" id="resultMain">—</div>
+          <div class="result-details">
+            <span class="result-rate" id="resultRate">Taxa: —</span>
+            <span class="result-separator">•</span>
+            <span class="result-inverse" id="resultInverse">—</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chart Section -->
+    <section class="chart-section">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Comparação Visual</h2>
+          <p class="section-subtitle" id="chartSubtitle">Valor de cada moeda em relação à base</p>
+        </div>
+        <div class="chart-scale-toggle">
+          <button class="scale-btn active" id="scaleLinear">Linear</button>
+          <button class="scale-btn" id="scaleLog">Log</button>
+        </div>
+      </div>
+      <div class="chart-card">
+        <canvas id="ratesChart"></canvas>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>Dados fornecidos por <strong>Open Exchange Rates</strong> • Atualização automática a cada 60 segundos</p>
+    <p>CambioLive &copy; 2025 — Taxas indicativas, não vinculativas</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
